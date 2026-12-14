@@ -214,6 +214,87 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
-</body>
+  <div id="auth-screen">
+  <h1>FLOZER AI</h1>
+  <p>Welcome to Creator Studio</p>
+
+  <input id="auth-email" type="email" placeholder="Email address">
+  <input id="auth-password" type="password" placeholder="Password">
+
+  <button onclick="signUp()">CREATE ACCOUNT</button>
+  <button onclick="signIn()">LOGIN</button>
+
+  <p id="auth-message"></p>
+</div>
+
+<style>
+#auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: #08070e;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 25px;
+  font-family: Arial, sans-serif;
+}
+#auth-screen h1 {
+  color: #a45cff;
+  font-size: 36px;
+}
+#auth-screen input {
+  width: 100%;
+  max-width: 320px;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #8b35ff;
+  background: #19142a;
+  color: white;
+}
+#auth-screen button {
+  width: 100%;
+  max-width: 320px;
+  padding: 15px;
+  border: 0;
+  border-radius: 10px;
+  background: #8b35ff;
+  color: white;
+  font-weight: bold;
+}
+</style>
+
 <script>
+async function signUp() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email, password
+  });
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'Account created! Check your email to confirm.';
+}
+
+async function signIn() {
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email, password
+  });
+
+  document.getElementById('auth-message').textContent =
+    error ? error.message : 'Login successful!';
+
+  if (!error) {
+    document.getElementById('auth-screen').style.display = 'none';
+  }
+}
+</script>
+</body>
 </html>
