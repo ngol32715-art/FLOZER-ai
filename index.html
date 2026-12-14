@@ -204,5 +204,16 @@ let b=document.createElement('div');b.className='bubble bot';b.textContent='á€’á
 input.value='';log.scrollTop=log.scrollHeight;
 }
 </script>
+  <!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+const SUPABASE_URL = 'https://tafwqtjybuuirsdmgbww.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_D7YQnu7bHePnZLHovTzpoQ_vLGt_GDb';
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 </body>
+<script>
 </html>
