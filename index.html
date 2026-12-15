@@ -1,300 +1,68 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="my">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FLOZER AI — Creator Studio</title>
 <style>
-:root{--bg:#08070e;--panel:#12101d;--panel2:#19142a;--purple:#8b35ff;--text:#f5f1ff;--muted:#aaa1c2;--line:#2c2342}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top right,#21103d 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,sans-serif}
-.app{display:flex;min-height:100vh}
-.sidebar{width:245px;padding:24px 16px;background:#0d0b15;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
-.logo{font-weight:900;font-size:25px;letter-spacing:1px}
-.logo span{color:#b77aff}
-.tag{font-size:11px;color:var(--muted);margin-top:2px}
-.nav{display:grid;gap:7px}
-.nav button,.toolbtn{border:1px solid transparent;background:transparent;color:#c8bfdc;padding:12px 13px;text-align:left;border-radius:12px;font-size:14px;cursor:pointer}
-.nav button.active,.nav button:hover{background:linear-gradient(100deg,#5f20cf,#35116d);color:white;border-color:#6e32d2}
-.sidebar .bottom{margin-top:auto}
-.premium-mini{border:1px solid #77501b;background:linear-gradient(140deg,#291b09,#16101e);padding:15px;border-radius:14px}
-.premium-mini strong{color:#ffd36a}
-main{flex:1;min-width:0;padding:28px;max-width:1300px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
-.top h1{font-size:clamp(22px,3vw,30px);margin:0}
-.top p{color:var(--muted);margin:6px 0 0}
-.pill{border:1px solid #6f36c4;background:#211338;color:#e8d7ff;border-radius:999px;padding:10px 16px;font-weight:700}
-.hero{border:1px solid #4a2677;background:linear-gradient(120deg,#251044,#120d20 65%,#24103d);border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:23px;overflow:hidden}
-.hero h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
-.hero h2 span{color:#b77aff}
-.hero p{color:#c6b8df;margin:0 0 18px}
-.hero-mark{font-size:80px;color:#9d54ff}
-.primary{background:linear-gradient(120deg,#9b45ff,#5c1bd1);border:0;color:white;font-weight:800;border-radius:12px;padding:12px 17px;cursor:pointer}
-.section-title{font-size:18px;margin:25px 0 13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:17px;cursor:pointer}
-.card:hover{border-color:#7940c8}
-.card .emoji{font-size:25px}
-.card h3{font-size:15px;margin:10px 0 5px}
-.card p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
-.workspace{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
-.workspace h2{margin:0 0 6px}
-.workspace .hint{color:var(--muted);font-size:13px;margin-bottom:15px}
-textarea,input{width:100%;background:#090811;color:white;border:1px solid #34264d;border-radius:12px;padding:13px;font:inherit}
-textarea{min-height:105px;resize:vertical}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.result{white-space:pre-wrap;line-height:1.6;margin-top:14px;padding:14px;background:#090811;border:1px solid #302344;border-radius:12px;display:none}
-.chat{display:none}
-.chatlog{height:260px;overflow:auto;border:1px solid var(--line);background:#090811;border-radius:12px;padding:12px;margin:12px 0}
-.bubble{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;white-space:pre-wrap}
-.user{background:#3b176b;margin-left:auto}
-.bot{background:#1b1727}
-.chatrow{display:flex;gap:8px}
-.chatrow input{flex:1}
-.premium{display:none;border:1px solid #73521c;background:linear-gradient(140deg,#211706,#15101f);border-radius:18px;padding:22px}
-.premium h2{color:#ffd36a}
-.price{font-size:30px;font-weight:900}
-.premium li{margin:9px 0;color:#ddd2f2}
-footer{text-align:center;color:#6f6684;font-size:11px;padding:25px}
-@media(max-width:850px){.sidebar{width:68px;padding:16px 8px}.logo{font-size:0;text-align:center}.logo:after{content:"F";font-size:26px;color:#b77aff}.tag,.nav .label,.premium-mini,.bottom .label{display:none}.nav button{text-align:center;font-size:0;padding:12px 4px}.nav button:before{content:attr(data-icon);font-size:18px}main{padding:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-mark{font-size:55px}}
-@media(max-width:500px){.hero{padding:20px}.hero-mark{display:none}.grid{grid-template-columns:1fr 1fr}.card{padding:13px}.top{align-items:flex-start}.pill{font-size:12px;padding:8px 10px}}
+:root{--bg:#08070e;--panel:#12101d;--panel2:#19142a;--purple:#8b35ff;--text:#f5f1ff;--muted:#aaa2bd;--line:#302541}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,"Noto Sans Myanmar",sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;background:var(--purple);color:white;font-weight:650}button.secondary{background:#262033;border:1px solid var(--line)}.hidden{display:none!important}
+#auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top,#25103e,#08070e 60%)}.authbox{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 20px 70px #0008}.logo{font-size:25px;font-weight:900;color:#c49aff}.muted{color:var(--muted)}.authbox input{width:100%;padding:13px;margin:8px 0;background:#090811;border:1px solid var(--line);border-radius:10px;color:white}.authbox button{width:100%;margin-top:9px}.authbox .secondary{margin-top:8px}
+#app{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:225px;padding:22px 14px;background:#0e0b16;border-right:1px solid var(--line)}.nav{display:block;width:100%;text-align:left;background:transparent;color:var(--muted);margin:7px 0}.nav.active,.nav:hover{background:#21152f;color:white}.main{margin-left:225px;padding:28px;max-width:1200px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-title{font-size:24px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.card h3{margin:0 0 8px}.card p{color:var(--muted)}textarea{width:100%;min-height:115px;resize:vertical;background:#090811;color:white;border:1px solid var(--line);border-radius:12px;padding:13px}#output,#chatlog{white-space:pre-wrap;background:#090811;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:65px;margin-top:12px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.page{display:none}.page.active{display:block}.small{font-size:12px}
+@media(max-width:700px){.sidebar{position:relative;width:auto;inset:auto;display:flex;flex-wrap:wrap;padding:10px;border-right:0;border-bottom:1px solid var(--line)}.logo{width:100%;padding:8px}.nav{width:auto;margin:3px;padding:8px}.main{margin:0;padding:16px}}
 </style>
 </head>
 <body>
-<div class="app">
-<aside class="sidebar">
-<div><div class="logo">FLOZER <span>AI</span></div><div class="tag">CREATE • EDIT • GROW</div></div>
-<nav class="nav">
-<button class="active" data-icon="⌂" onclick="showPage('home',this)">⌂ <span class="label">Home</span></button>
-<button data-icon="✦" onclick="showPage('tools',this)">✦ <span class="label">AI Tools</span></button>
-<button data-icon="✂" onclick="showPage('editing',this)">✂ <span class="label">Editing Hub</span></button>
-<button data-icon="💡" onclick="showPage('ideas',this)">💡 <span class="label">Content Ideas</span></button>
-<button data-icon="♛" onclick="showPage('premium',this)">♛ <span class="label">Premium</span></button>
-</nav>
-<div class="bottom"><div class="premium-mini"><strong>♛ Go Premium</strong><p style="font-size:12px;color:#c8b9dd">Unlock more creator tools.</p><button class="primary" onclick="showPage('premium')">Upgrade</button></div></div>
-</aside>
-<main>
-<header class="top"><div><h1>Hello, Creator 👋</h1><p>Turn your ideas into amazing content.</p></div><div class="pill">💎 Premium</div></header>
-<section id="home">
-<div class="hero"><div><h2>FLOZER <span>AI</span></h2><p>Your ultimate content creator assistant.</p><button class="primary" onclick="showPage('tools')">Explore AI Tools →</button></div><div class="hero-mark">✦</div></div>
-<h2 class="section-title">Powerful Creator Tools</h2>
-<div class="grid">
-<div class="card" onclick="openTool('idea')"><div class="emoji">💡</div><h3>Content Ideas</h3><p>Find your next viral concept.</p></div>
-<div class="card" onclick="openTool('caption')"><div class="emoji">✍️</div><h3>Caption Writer</h3><p>Captions, hooks and hashtags.</p></div>
-<div class="card" onclick="openTool('script')"><div class="emoji">🎬</div><h3>Script Writer</h3><p>Build engaging video scripts.</p></div>
-<div class="card" onclick="openTool('edit')"><div class="emoji">✂️</div><h3>Editing Assistant</h3><p>Motion edit concepts and tips.</p></div>
-<div class="card" onclick="openTool('thumbnail')"><div class="emoji">🖼️</div><h3>Thumbnail Ideas</h3><p>Visual concepts for your videos.</p></div>
-<div class="card" onclick="showPage('premium')"><div class="emoji">👑</div><h3>Premium</h3><p>Discover membership features.</p></div>
+<div id="auth">
+ <div class="authbox">
+  <div class="logo">FLOZER AI</div><h2>Creator Studio</h2><p class="muted">Login or create your account to continue.</p>
+  <input id="email" type="email" placeholder="Email address" autocomplete="email">
+  <input id="password" type="password" placeholder="Password (at least 6 characters)" autocomplete="current-password">
+  <button id="login">Login</button><button id="signup" class="secondary">Create account</button>
+  <p id="authmsg" class="muted"></p>
+ </div>
 </div>
-</section>
-<section id="tools" style="display:none">
-<h2 class="section-title">AI Tools</h2><div class="grid">
-<div class="card" onclick="openTool('idea')"><div class="emoji">💡</div><h3>Content Ideas</h3><p>Generate content concepts.</p></div>
-<div class="card" onclick="openTool('caption')"><div class="emoji">✍️</div><h3>Caption Writer</h3><p>Write captions and hashtags.</p></div>
-<div class="card" onclick="openTool('script')"><div class="emoji">🎬</div><h3>Script Writer</h3><p>Draft a video script.</p></div>
-<div class="card" onclick="openTool('edit')"><div class="emoji">✂️</div><h3>Editing Assistant</h3><p>Motion editing direction.</p></div>
-<div class="card" onclick="openTool('thumbnail')"><div class="emoji">🖼️</div><h3>Thumbnail Ideas</h3><p>Thumbnail concept prompts.</p></div>
-<div class="card" onclick="openTool('lyrics')"><div class="emoji">🎵</div><h3>Lyrics Helper</h3><p>Original lyrics and song ideas.</p></div>
-</div></section>
-<section id="editing" style="display:none"><h2 class="section-title">Editing Hub</h2><div class="grid">
-<div class="card" onclick="openTool('edit')"><div class="emoji">🎞️</div><h3>Motion Edit</h3><p>Transitions, rhythm, effects ideas.</p></div>
-<div class="card" onclick="openTool('sfx')"><div class="emoji">🔊</div><h3>SFX Guide</h3><p>Find sound effects by scene.</p></div>
-<div class="card" onclick="openTool('thumbnail')"><div class="emoji">🎨</div><h3>Visual Direction</h3><p>Color grading and design ideas.</p></div>
-</div></section>
-<section id="ideas" style="display:none"><h2 class="section-title">Content Ideas</h2><p style="color:var(--muted)">Choose a tool below to get started.</p><div class="grid">
-<div class="card" onclick="openTool('idea')"><div class="emoji">🔥</div><h3>Trending Concept</h3><p>Ideas for TikTok, YouTube and Reels.</p></div>
-<div class="card" onclick="openTool('script')"><div class="emoji">📝</div><h3>Video Script</h3><p>Plan your next video.</p></div>
-</div></section>
-<section id="premium" style="display:none" class="premium"><h2>👑 FLOZER AI Premium</h2><p>Unlock the creator studio experience.</p><div class="price">Premium</div><ul><li>More AI tool usage</li><li>Advanced content ideas</li><li>More caption and script generation</li><li>Premium creator resources</li><li>Future image/video features</li></ul><button class="primary" onclick="alert('Premium checkout is not connected yet. KBZPay integration will be added later.')">Get Premium — KBZPay</button><p style="font-size:12px;color:#b4a4c8">Checkout is a demo placeholder. No payment is processed.</p></section>
-<section class="workspace" id="workspace"><h2 id="toolTitle">✦ Creator Assistant</h2><div class="hint" id="toolHint">Select a tool and describe what you want to create.</div><textarea id="prompt" placeholder="ဥပမာ - Alight Motion အတွက် dark anime motion edit idea ပေးပါ..."></textarea><div class="actions"><button class="primary" onclick="generate()">Generate ✦</button><button class="toolbtn" onclick="document.getElementById('prompt').value='';document.getElementById('result').style.display='none'">Clear</button></div><div class="result" id="result"></div></section>
-<section class="workspace chat" id="chat"><h2>FLOZER AI Chat</h2><div class="hint">Demo chat — AI backend will be connected later.</div><div class="chatlog" id="chatlog"><div class="bubble bot">မင်္ဂလာပါ Creator! FLOZER AI ရဲ့ AI Chat ကို နောက်အဆင့်မှာ ချိတ်ဆက်ပေးမယ်။</div></div><div class="chatrow"><input id="chatinput" placeholder="Message FLOZER AI..."><button class="primary" onclick="sendChat()">Send</button></div></section>
-<footer>FLOZER AI • Creator Studio • Prototype v0.1</footer>
-</main></div>
+<div id="app" class="hidden">
+ <aside class="sidebar"><div class="logo">FLOZER AI</div>
+ <button class="nav active" data-page="home">⌂ Home</button><button class="nav" data-page="tools">✦ AI Tools</button><button class="nav" data-page="editing">✂ Editing Hub</button><button class="nav" data-page="ideas">💡 Content Ideas</button><button class="nav" data-page="premium">♛ Premium</button>
+ </aside>
+ <main class="main"><div class="top"><div><div class="muted">WELCOME TO</div><h1 style="margin:0">Creator Studio</h1></div><button class="secondary" id="logout">Logout</button></div>
+ <section id="home" class="page active"><h2 class="section-title">Your creative workspace</h2><div class="grid">
+ <div class="card"><h3>💡 Content Ideas</h3><p>Generate ideas for your next post.</p><button onclick="openTool('idea')">Open</button></div>
+ <div class="card"><h3>✍ Caption Writer</h3><p>Write captions with your vibe.</p><button onclick="openTool('caption')">Open</button></div>
+ <div class="card"><h3>🎬 Script Writer</h3><p>Create a video script.</p><button onclick="openTool('script')">Open</button></div>
+ <div class="card"><h3>✂ Editing Assistant</h3><p>Get editing direction.</p><button onclick="openTool('edit')">Open</button></div>
+ <div class="card"><h3>🖼 Thumbnail Ideas</h3><p>Plan your thumbnail concept.</p><button onclick="openTool('thumbnail')">Open</button></div>
+ <div class="card"><h3>🎵 Lyrics Helper</h3><p>Get original lyric ideas.</p><button onclick="openTool('lyrics')">Open</button></div>
+ </div><h2 class="section-title">AI Chat (Demo)</h2><textarea id="chatinput" placeholder="Ask FLOZER AI something..."></textarea><div class="actions"><button onclick="sendChat()">Send</button><button class="secondary" onclick="document.getElementById('chatlog').textContent=''">Clear</button></div><div id="chatlog">Chat replies are demo responses.</div></section>
+ <section id="tools" class="page"><h2 class="section-title">AI Tools</h2><div class="grid" id="toolcards"></div></section>
+ <section id="editing" class="page"><h2 class="section-title">Editing Hub</h2><div class="grid"><div class="card"><h3>Motion Edit</h3><p>Motion, shake, transitions, beat sync.</p><button onclick="openTool('edit')">Start</button></div><div class="card"><h3>SFX Guide</h3><p>Sound effects suggestions.</p><button onclick="openTool('sfx')">Start</button></div><div class="card"><h3>Visual Direction</h3><p>Visual mood and shot ideas.</p><button onclick="openTool('edit')">Start</button></div></div></section>
+ <section id="ideas" class="page"><h2 class="section-title">Content Ideas</h2><div class="card"><p>Describe your niche or platform to generate ideas.</p><textarea id="ideainput" placeholder="TikTok motion edits, anime..."></textarea><button onclick="openTool('idea');document.getElementById('prompt').value=document.getElementById('ideainput').value">Generate ideas</button></div></section>
+ <section id="premium" class="page"><h2 class="section-title">Premium</h2><div class="card"><h3>FLOZER AI Premium</h3><p>Premium checkout is not connected yet. Please don't send payments through this demo page.</p></div></section>
+ <section id="workspace" class="page"><h2 class="section-title" id="worktitle">AI Workspace</h2><div class="card"><p class="muted" id="workhint">Describe what you need.</p><textarea id="prompt" placeholder="Write your topic, style, mood..."></textarea><div class="actions"><button onclick="generate()">Generate</button><button class="secondary" onclick="document.getElementById('prompt').value='';document.getElementById('output').textContent=''">Clear</button></div><div id="output">Your result appears here.</div><p class="small muted">Demo output: AI model service is not connected.</p></div></section>
+ </main>
+</div>
 <script>
-let currentTool='idea';
-const titles={idea:['💡 Content Idea Generator','Platform နဲ့ content niche ကို ရေးပါ။'],caption:['✍️ Caption Writer','Video အကြောင်းအရာနဲ့ vibe ကို ရေးပါ။'],script:['🎬 Script Writer','Video topic, length နဲ့ style ကို ရေးပါ။'],edit:['✂️ Editing Assistant','Editing app, beat, mood ကို ရေးပါ။'],thumbnail:['🖼️ Thumbnail Concept','Video topic နဲ့ visual style ကို ရေးပါ။'],lyrics:['🎵 Lyrics Helper','Mood, theme, beat အမျိုးအစားကို ရေးပါ။'],sfx:['🔊 SFX Guide','Scene နဲ့လိုချင်တဲ့ sound ကို ရေးပါ။']};
-function showPage(page,btn){
-['home','tools','editing','ideas','premium'].forEach(id=>document.getElementById(id).style.display=id===page?'block':'none');
-document.getElementById('workspace').style.display=page==='premium'?'none':'block';
-document.getElementById('chat').style.display='none';
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-}
-function openTool(tool){
-currentTool=tool;
-let t=titles[tool]||titles.idea;
-document.getElementById('toolTitle').textContent=t[0];
-document.getElementById('toolHint').textContent=t[1];
-document.getElementById('prompt').placeholder='မြန်မာလို ရေးလို့ရပါတယ်...';
-document.getElementById('result').style.display='none';
-document.getElementById('workspace').scrollIntoView({behavior:'smooth'});
-}
-function generate(){
-let q=document.getElementById('prompt').value.trim();
-if(!q){alert('အရင်ဆုံး prompt ရေးပါ။');return;}
-let outputs={
-idea:`💡 Content Idea
-
-${q} အတွက် စိတ်ဝင်စားစရာ Content Idea ၃ ခု
-
-1. Cinematic Style
-2. Emotional Style
-3. Trending Style`,
-caption:`✍️ Caption
-
-${q}
-
-"တိတ်ဆိတ်နေခြင်းက အရှုံးပေးခြင်းမဟုတ်ဘူး။"
-
-#FLOZER #Edit #Myanmar`,
-script:`🎬 Video Script
-
-Intro:
-${q}
-
-Main:
-ဒီအကြောင်းအရာကို Cinematic Style နဲ့ စတင်ပြသမယ်။
-
-Ending:
-အဆုံးမှာ စိတ်ဝင်စားစရာ Ending ထည့်မယ်။`,
-edit:`✂️ Editing Concept
-
-${q}
-
-• Smooth Transition
-• Beat Sync
-• Motion Blur
-• Cinematic Color`,
-thumbnail:`🖼️ Thumbnail Concept
-
-${q}
-
-• Dark Background
-• Main Subject ကို အလယ်မှာထား
-• Bold Text
-• Cinematic Lighting`,
-lyrics:`🎵 Lyrics Idea
-
-${q}
-
-တိတ်ဆိတ်တဲ့ညမှာ
-အတွေးတွေက လွင့်နေတယ်
-မပြောဖြစ်တဲ့စကားတွေ
-ရင်ထဲမှာ ကျန်နေတယ်`,
-sfx:`🔊 SFX Guide
-
-${q}
-
-• Whoosh SFX
-• Impact SFX
-• Ambient Sound
-• Bass Hit`
-};
-let el=document.getElementById('result');
-el.textContent=outputs[currentTool]||outputs.idea;
-el.style.display='block';
-}
-function sendChat(){
-let input=document.getElementById('chatinput'),q=input.value.trim();
-if(!q)return;
-let log=document.getElementById('chatlog');
-let u=document.createElement('div');u.className='bubble user';u.textContent=q;log.appendChild(u);
-let b=document.createElement('div');b.className='bubble bot';b.textContent='ဒီ Chat က demo ဖြစ်ပါတယ်။ AI model ကို backend ကနေ ချိတ်ဆက်တဲ့အခါ မင်းရဲ့မေးခွန်းကို အမှန်တကယ်ဖြေပေးနိုင်မယ်။';log.appendChild(b);
-input.value='';log.scrollTop=log.scrollHeight;
-}
+const SUPABASE_URL='https://tafwqtjybuuirsdmgbww.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE';
 </script>
-  <!-- Supabase -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-const SUPABASE_URL = 'https://tafwqtjybuuirsdmgbww.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_D7YQnu7bHePnZLHovTzpoQ_vLGt_GDb';
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script>
-  <div id="auth-screen">
-  <h1>FLOZER AI</h1>
-  <p>Welcome to Creator Studio</p>
-
-  <input id="auth-email" type="email" placeholder="Email address">
-  <input id="auth-password" type="password" placeholder="Password">
-
-  <button onclick="signUp()">CREATE ACCOUNT</button>
-  <button onclick="signIn()">LOGIN</button>
-
-  <p id="auth-message"></p>
-</div>
-
-<style>
-#auth-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: #08070e;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  padding: 25px;
-  font-family: Arial, sans-serif;
-}
-#auth-screen h1 {
-  color: #a45cff;
-  font-size: 36px;
-}
-#auth-screen input {
-  width: 100%;
-  max-width: 320px;
-  padding: 15px;
-  border-radius: 10px;
-  border: 1px solid #8b35ff;
-  background: #19142a;
-  color: white;
-}
-#auth-screen button {
-  width: 100%;
-  max-width: 320px;
-  padding: 15px;
-  border: 0;
-  border-radius: 10px;
-  background: #8b35ff;
-  color: white;
-  font-weight: bold;
-}
-</style>
-
 <script>
-async function signUp() {
-  const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-password').value;
-
-  const { data, error } = await supabaseClient.auth.signUp({
-    email, password
-  });
-
-  document.getElementById('auth-message').textContent =
-    error ? error.message : 'Account created! Check your email to confirm.';
-}
-
-async function signIn() {
-  const email = document.getElementById('auth-email').value.trim();
-  const password = document.getElementById('auth-password').value;
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email, password
-  });
-
-  document.getElementById('auth-message').textContent =
-    error ? error.message : 'Login successful!';
-
-  if (!error) {
-    document.getElementById('auth-screen').style.display = 'none';
-  }
-}
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const auth=document.getElementById('auth'),app=document.getElementById('app'),authmsg=document.getElementById('authmsg');
+function showApp(session){auth.classList.toggle('hidden',!!session);app.classList.toggle('hidden',!session)}
+async function login(){authmsg.textContent='';let {error}=await sb.auth.signInWithPassword({email:email.value.trim(),password:password.value});if(error)authmsg.textContent=error.message}
+async function signup(){authmsg.textContent='';let {data,error}=await sb.auth.signUp({email:email.value.trim(),password:password.value});if(error)authmsg.textContent=error.message;else authmsg.textContent=data.session?'Account created.':'Account created. Check your email to confirm, then login.'}
+document.getElementById('login').onclick=login;document.getElementById('signup').onclick=signup;
+document.getElementById('logout').onclick=async()=>{await sb.auth.signOut()};
+sb.auth.onAuthStateChange((_event,session)=>showApp(session));
+sb.auth.getSession().then(({data})=>showApp(data.session));
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page,b));
+function showPage(page,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n===btn||n.dataset.page===page))}
+const titles={idea:['Content Idea Generator','Platform, niche, and audience'],caption:['Caption Writer','Video subject and vibe'],script:['Script Writer','Topic, length, and style'],edit:['Editing Assistant','App, beat, mood, and edit style'],thumbnail:['Thumbnail Ideas','Video topic and thumbnail vibe'],lyrics:['Lyrics Helper','Theme, mood, and genre'],sfx:['SFX Guide','Describe the scene and sound mood']};
+function openTool(tool){currentTool=tool;document.getElementById('worktitle').textContent=titles[tool][0];document.getElementById('workhint').textContent=titles[tool][1];document.getElementById('prompt').value='';document.getElementById('output').textContent='Your result appears here.';showPage('workspace')}
+let currentTool='idea';
+document.getElementById('toolcards').innerHTML=Object.keys(titles).map(k=>`<div class="card"><h3>${titles[k][0]}</h3><p>${titles[k][1]}</p><button onclick="openTool('${k}')">Open tool</button></div>`).join('');
+function generate(){let p=document.getElementById('prompt').value.trim();if(!p){document.getElementById('output').textContent='Please enter your topic first.';return}let templates={idea:`Content ideas for: ${p}\n1. Quick hook + reveal\n2. Before/after transformation\n3. Behind-the-scenes process\n4. Tutorial in 3 steps\n5. Storytime with a strong ending`,caption:`Caption for ${p}:\n“Small details. Big impact. Keep creating.”\n#FLOZER #Editing #Creator`,script:`Video script: ${p}\nHOOK: “Wait till you see this…”\nBODY: Show the key steps and build momentum.\nENDING: Reveal the result and invite viewers to comment.`,edit:`Editing direction: ${p}\n• Sync cuts to the beat\n• Use controlled shake on impact\n• Keep transitions clean\n• Sharpen carefully; avoid overprocessing`,thumbnail:`Thumbnail concept: ${p}\n• One clear subject\n• High contrast, simple background\n• Strong focal point\n• Keep text short (2–4 words)`,lyrics:`Original lyric starter for ${p}:\n“Chasing lights through the night,\nFinding strength beyond the fight…”\n(Use as a starting point; revise to your melody.)`,sfx:`SFX plan for ${p}:\n• Soft whoosh for transitions\n• Impact hit on beat accents\n• Ambient texture under the scene\n• Keep SFX below the main audio`};document.getElementById('output').textContent=templates[currentTool]||'Demo result.'}
+function sendChat(){let t=document.getElementById('chatinput').value.trim();if(!t)return;document.getElementById('chatlog').textContent='You: '+t+'\n\nFLOZER AI (Demo): I can help with content ideas, captions, scripts, and editing plans. Open the matching tool for a structured result.';document.getElementById('chatinput').value=''}
 </script>
-</body>
-</html>
+</body></html>
